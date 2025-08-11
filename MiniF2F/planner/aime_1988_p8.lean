@@ -15,7 +15,7 @@ theorem aime_1988_p8
   have h1 : (14 + 38) * f 14 38 = 38 * f 14 52 := by
     convert h₂ 14 38 <;> norm_cast
     simp_all [Nat.succ_le_iff]
-  
+
   have h2 : (14 + 24) * f 14 24 = 24 * f 14 38 := by
     have g := h₂ 14 24
     norm_num [h₀, h₁, h₂] at g ⊢ <;> linarith!

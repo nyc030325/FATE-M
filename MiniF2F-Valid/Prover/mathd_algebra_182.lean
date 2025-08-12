@@ -1,0 +1,6 @@
+import Mathlib
+open BigOperators Real Nat Topology
+
+theorem mathd_algebra_182 (y : ℂ) : 7 * (3 * y + 2) = 21 * y + 14 := by
+
+  apply symm <;> ring                           <;> norm_num

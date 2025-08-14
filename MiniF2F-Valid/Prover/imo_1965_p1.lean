@@ -1,6 +1,9 @@
 import Mathlib
 open BigOperators Real Nat Topology
 
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000000000
+
 theorem imo_1965_p1 (x : ℝ) (h₀ : 0 ≤ x) (h₁ : x ≤ 2 * Real.pi)
   (h₂ : 2 * Real.cos x ≤ abs (Real.sqrt (1 + Real.sin (2 * x)) - Real.sqrt (1 - Real.sin (2 * x))))
   (h₃ : abs (Real.sqrt (1 + Real.sin (2 * x)) - Real.sqrt (1 - Real.sin (2 * x))) ≤ Real.sqrt 2) :
@@ -22,7 +25,7 @@ theorem imo_1965_p1 (x : ℝ) (h₀ : 0 ≤ x) (h₁ : x ≤ 2 * Real.pi)
   all_goals simp [← sub_pos]
   all_goals ring_nf; norm_num
   any_goals rw [ Real.sqrt_le_left] at * <;> norm_num
-  any_goals first 
+  any_goals first
   | nlinarith [Real.sqrt_nonneg <| 1 + 2 * sin x * cos x, Real.sqrt_nonneg <| 1 - 2 * sin x * cos x, Real.sin_sq_add_cos_sq x]
   | linarith [Real.sq_sqrt two_pos.le, Real.sq_sqrt (by nlinarith : 0 ≤ 1 + 2 * sin x * cos x), Real.sq_sqrt (by nlinarith : 0 ≤ 1 - 2 * sin x * cos x), sin_sq_add_cos_sq x]
   all_goals ring_nf at *

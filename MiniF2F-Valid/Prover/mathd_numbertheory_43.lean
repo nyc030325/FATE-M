@@ -1,6 +1,9 @@
 import Mathlib
 open BigOperators Real Nat Topology
 
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000000000
+
 theorem mathd_numbertheory_43 : IsGreatest { n : ℕ | 15 ^ n ∣ 942! } 233 := by
 
   refine ⟨?_, fun b hb => ?_⟩

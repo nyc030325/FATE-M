@@ -1,8 +1,0 @@
-import Mathlib
-open BigOperators Real Nat Topology
-
-theorem mathd_algebra_11 (a b : ℝ) (h₀ : a ≠ b) (h₁ : a ≠ 2 * b)
-    (h₂ : (4 * a + 3 * b) / (a - 2 * b) = 5) : (a + 11 * b) / (a - b) = 2 := by
-
-  by_cases h : a - 2 * b = 0 <;> by_cases h₁ : a - b = 0 <;> field_simp[h, h₁] at h₂ ⊢
-  exacts [h (by nlinarith), by nlinarith]

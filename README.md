@@ -1,171 +1,199 @@
-# BFS-Prover-V2: Scaling Automated Theorem Proving with Dual Training and Inference Innovations
+Here is the modified README file, updated with the content from the provided paper while preserving the original format.
 
-**[Website]** **[Hugging Face]** **[arXiv]** **[License]**
+***
+
+<div align="center">
+    <h1> <a href="http://blog.bytedance-seed.com"> <strong>BFS-Prover-V2: Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers</strong></a></h1>
+</div>
+
+<div align="center">
+  
+[![Website](https://img.shields.io/badge/%F0%9F%A4%96%20Homepage-BFS_Prover-536af5?color=536af5&logoColor=white)](http://blog.bytedance-seed.com)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20face-BFS_Prover-ffc107?color=ffc107&logoColor=white)](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B)
+[![arXiv](https://img.shields.io/badge/arXiv-2508.03614-b31b1b.svg?style=flat)](#)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
+ </div>
 
 ## 1. Introduction
 
-We introduce `BFS-Prover-V2`, a system designed to address the dual scaling problem in automated theorem proving: scaling up both training-time reinforcement learning (RL) and inference-time compute. Our approach incorporates two primary innovations:
+We introduce BFS-Prover-V2, a system designed to address the dual scaling challenges in automated theorem proving: scaling up reinforcement learning (RL) at training time and scaling up computational search at inference time. Our approach incorporates two primary innovations: (1) **A multi-turn off-policy RL framework**: Inspired by AlphaZero, we use an expert iteration pipeline that features adaptive tactic-level data filtering and periodic retraining. This overcomes the performance plateaus that typically limit long-term learning in LLM agents, enabling continuous improvement. (2) **A planner-enhanced multi-agent search architecture**: At inference time, a high-level planner model decomposes complex theorems into simpler subgoals. This hierarchical approach dramatically reduces the search space, allowing a team of parallel prover agents to collaborate efficiently by leveraging a shared proof cache.
 
-1.  **A Novel Multi-Turn Off-Policy RL Framework:** Inspired by AlphaZero, we use a multi-stage expert iteration pipeline to continually improve our LLM step-prover. To overcome the performance plateaus that typically limit long-term RL, this framework features adaptive tactic-level data filtering to create an automated curriculum and periodic full-model retraining to escape local optima and sustain learning.
-
-2.  **A Planner-Enhanced Multi-Agent Search Architecture:** To scale reasoning at inference time, we employ a hierarchical architecture. A general reasoning model acts as a high-level **planner**, decomposing complex theorems into simpler subgoals. This dramatically reduces the search space, allowing a team of parallel **prover** agents to efficiently collaborate by leveraging a shared proof cache.
-
-Our system achieves new state-of-the-art results on established formal mathematics benchmarks, scoring **95.08% on the MiniF2F** test set and **41.4% on the ProofNet** test set. This performance largely outperforms previous LLM step-provers and is competitive with the strongest whole-proof generation models.
+Our flagship model, BFS-Prover-V2, achieves state-of-the-art results on established formal mathematics benchmarks, reaching **95.1%** on the MiniF2F test set and **41.4%** on the challenging ProofNet benchmark. This performance significantly surpasses prior state-of-the-art models, including whole-proof generation models like DeepSeek-Prover-V2 and Goedel-Prover-V2. While demonstrated in formal mathematics, our RL and inference techniques are broadly applicable to other domains requiring long-horizon reasoning and complex search.
 
 ## 2. Benchmark Performance
 
-`BFS-Prover-V2`'s dual approach to scaling allows it to achieve top-tier performance with high efficiency.
+The charts and table below demonstrate the state-of-the-art performance of BFS-Prover-V2. Our system is evaluated against other leading models on the MiniF2F and ProofNet benchmarks, showcasing its superior performance.
 
-| Model                         | MiniF2F (test) | ProofNet (test) | Approach                      |
-| :---------------------------- | :------------- | :-------------- | :---------------------------- |
-| **BFS-Prover-V2 (This Work)** | **95.08%**     | **41.4%**       | **Step-Prover (RL + Planner)**  |
-| Goedel-Prover-V2-32B          | 90.4%          | -               | Whole-Proof Generation        |
-| Kimina-Prover-72B             | 87.8%          | -               | Whole-Proof Generation        |
-| DeepSeek-Prover-V2-671B       | 87.3%          | 35.5%           | Whole-Proof Generation        |
-| Intern-Prover-V2.5            | 81.2%          | -               | Step-Prover                   |
-| BFS-Prover-V1                 | 79.1%          | 30.2%           | Step-Prover                   |
+<div align="center">
+  <table style="margin: 0 auto;">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>MiniF2F-test Pass Rate</th>
+        <th>ProofNet-test Pass Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>BFS-Prover-V2 (Ours)</strong></td><td><strong>95.1%</strong></td><td><strong>41.4%</strong></td></tr>
+      <tr><td>Goedel-Prover-V2-32B</td><td>90.4%</td><td>N/A</td></tr>
+      <tr><td>Kimina-Prover-72B</td><td>84.8%</td><td>38.3%</td></tr>
+      <tr><td>DeepSeek-Prover-V2-671B</td><td>83.2%</td><td>35.5%</td></tr>
+    </tbody>
+  </table>
+    <caption align="bottom"><strong>Table 1</strong>: <em>Performance comparison on the MiniF2F and ProofNet test sets. BFS-Prover-V2 significantly outperforms previous state-of-the-art models.</em>
+</div>
+<br>
+<figure>
+  <div class="fig-row">
+    <div class="panel panel-1" style="width:100%;">
+      <img src="https://github.com/ByteDance-Seed/BFS-Prover-V2/blob/main/assets/tactic_ppl.png?raw=true" alt="…">
+    </div>
+  </div>
+  <figcaption>
+  <strong>Figure 1</strong>: <em>Adaptive tactic-level data filtering. We filter out low-perplexity (too easy) and high-perplexity (too noisy) tactics, training only on the central "goldilocks" zone. This creates an automated curriculum, ensuring the model continuously learns at the edge of its capabilities.</em>
+  </figcaption>
+</figure>
 
-*Performance numbers for other models are sourced from their respective papers and public leaderboards.*
+## 3. Compelling Scaling Performance
 
-## 3. The Dual Scaling Approach
+<figure>
+  <div align="center">
+    <img
+      src="https://github.com/ByteDance-Seed/BFS-Prover-V2/blob/main/assets/exit_progress.png?raw=true"
+      alt="Sustained Performance Improvement through Expert Iteration"
+      width="80%"
+    />
+  </div>
+  <figcaption>
+    <strong>Figure 2</strong>: <em>Sustained performance improvement on MiniF2F through our expert iteration pipeline. Performance steadily increases but can plateau. Periodic retraining (red squares) acts as a "soft reset," allowing the model to escape local optima and achieve a new, higher performance ceiling.</em>
+  </figcaption>
+</figure>
 
-### 3.1 Training-Time Scaling: Overcoming Plateaus with Adaptive RL
+The scaling curve above shows how our training-time innovations lead to sustained, long-term improvement. The combination of adaptive data filtering and periodic retraining allows the model to continuously break through performance plateaus, a key challenge in RL for LLMs.
 
-Our expert iteration pipeline is designed for sustained, long-term improvement. By periodically retraining the model on a refined dataset of its own best proofs, we escape performance plateaus and unlock new capabilities, as shown by the jumps in performance below.
+## 4. Model Downloads
 
-![Sustained Performance Improvement through Expert Iteration and Periodic Retraining](https://raw.githubusercontent.com/user-attachments/assets/e06b7a54-7334-45b6-993d-82d1b0d2d78d)
-*Figure 1: Performance on MiniF2F over dozens of expert iteration rounds. Periodic retraining (red squares) allows the model to break out of local optima and continue improving its performance ceiling.*
+We release our BFS-Prover-V2 models to foster future research in automated reasoning and reinforcement learning.
 
-### 3.2 Inference-Time Scaling: Planner-Enhanced Multi-Agent Search
+<div align="center">
+  
+| Model | Download |
+| -------- | -------- |
+|    BFS-Prover-V2-32B    |   [🤗Download](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B)    |
+|    BFS-Prover-V2-8B    |   [🤗Download](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-8B)    |
 
-Our planner-prover architecture mimics a human mathematician's workflow by first outlining a high-level strategy (identifying key lemmas) and then executing the detailed proof steps. The planner generates intermediate `have` statements, which are then proven by the prover agents.
-
-For example, when proving the IMO 2001 Problem 6, the planner might propose the following subgoals, which are then solved by the provers:
-```lean
--- Subgoal 1: Proposed by Planner
-have h_rearranged: a^2 - a*c + c^2 = b^2 + b*d + d^2 := by
-  -- Proof found by Prover Agent 1
-  ...
-
--- Subgoal 2: Proposed by Planner, using the result of Subgoal 1
-have h_identity_factored: (a + c) * (a^2 - a*c + c^2) = (b - d) * (b^2 + b*d + d^2) := by
-  -- Proof found by Prover Agent 2, using h_rearranged
-  ...
-```
-This decomposition makes intractable problems manageable and enables efficient parallelization across multiple prover agents.
-
-## 4. Model & Dataset Downloads
-
-We release our `BFS-Prover-V2` models to foster future research in automated reasoning and neuro-symbolic AI.
-
-| Model               | Download                                                                  |
-| :------------------ | :------------------------------------------------------------------------ |
-| BFS-Prover-V2-32B   | 🤗[Download](https://huggingface.co/ByteDance/BFS-Prover-V2-32B)           |
-| BFS-Prover-V2-8B    | 🤗[Download](https://huggingface.co/ByteDance/BFS-Prover-V2-8B)            |
+</div>
 
 ## 5. Environment Setup
 
-Our system is built on Lean 4 and its corresponding `mathlib`. Please follow the instructions below to set up the environment.
+Our system uses Lean 4 and the `Leandojo` library for programmatic interaction with the Lean compiler. Please refer to the following instructions to set up the environment.
 
-**Requirements**
-*   Supported platform: Linux
-*   Python 3.10+
-*   Conda
+### Requirements
 
-**Installation**
+* Supported platform: Linux
+* Python 3.10
 
-1.  **Install Lean 4**
+### Installation
 
-    Follow the instructions on the [Lean 4 installation page](https://lean-lang.org/toolchains/releases/4.9.0/) to set up Lean 4 (we recommend version `4.9.0`).
+1. **Install Lean 4**
 
-2.  **Clone the repository**
-    ```bash
-    git clone --recurse-submodules https://github.com/ByteDance/BFS-Prover-V2.git
-    cd BFS-Prover-V2
-    ```
+   Follow the instructions on the [Lean 4 installation page](https://leanprover.github.io/lean4/doc/quickstart.html) to set up Lean 4.
 
-3.  **Install required packages**
-    ```bash
-    conda env create -f environment.yml
-    conda activate bfsprover2
-    ```
+2. **Clone the repository**
 
-4.  **Build Mathlib**
-    ```bash
-    cd mathlib4
-    lake build
-    cd ..
-    ```
+```sh
+git clone --recurse-submodules https://github.com/ByteDance-Seed/BFS-Prover-V2.git
+cd BFS-Prover-V2
+```
 
-5.  **Test the Lean environment**
-    ```bash
-    python lean_dojo_env/repl_server.py
-    ```
-    If you see "Lean REPL server started", the environment is set up correctly.
+3. **Install required packages**
+Our system relies on `Leandojo` for interaction with the Lean environment.
+```sh
+conda env create -f environment.yml
+conda activate bfs-prover
+```
+
+If you encounter installation errors, please try installing dependencies manually.
+
+4. **Build Mathlib4**
+
+```sh
+cd mathlib4
+lake build
+```
+
+5. **Test Lean 4 and Leandojo installation**
+
+```sh
+cd ..
+python lean_compiler/test_connection.py 
+```
+If you encounter any errors, please ensure Lean 4 is correctly installed and `mathlib4` is built successfully.
 
 ## 6. Quick Start
-
-You can use our model directly with Hugging Face's `transformers` library for tactic generation.
+You can directly use [Huggingface's Transformers](https://github.com/huggingface/transformers) for model inference.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
+torch.manual_seed(30)
 
-# Set a seed for reproducibility
-torch.manual_seed(42)
-
-# Load the model and tokenizer
-model_id = "ByteDance/BFS-Prover-V2-32B"
+model_id = "ByteDance-Seed/BFS-Prover-V2-32B"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(
-    model_id, 
-    device_map="auto", 
-    torch_dtype=torch.bfloat16, 
-    trust_remote_code=True
-)
+model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto", torch_dtype=torch.bfloat16, trust_remote_code=True)
 
-# Define the current proof state
-proof_state = """
-import Mathlib.Tactic
 
-theorem simple_inverse_exercise (x y : ℝ) (h₁ : y = x + 1) (h₂ : x*y = 1) : x*x = -x + 1 := by
+formal_statement = """
+import Mathlib
+import Aesop
+
+set_option maxHeartbeats 0
+
+open BigOperators Real Nat Topology Rat
+
+
+theorem square_equation_solution {x y : ℝ} (h : x^2 + y^2 = 2*x - 4*y - 5) : x + y = -1 := by
   sorry
-"""
+""".strip()
 
-# Format the prompt for the model
-prompt = f"[GOAL]{proof_state.strip()}"
-inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+prompt = """
+Please provide a proof for the following Lean 4 theorem:
 
-# Generate the next tactic
-outputs = model.generate(inputs, max_new_tokens=100, num_return_sequences=1)
-generated_tactic = tokenizer.decode(outputs[0], skip_special_tokens=True)
+```lean4
+{}
+```
+""".strip()
 
-print(generated_tactic)
-# Expected output might start with something like:
-# [GOAL]
-# import Mathlib.Tactic
-# 
-# theorem simple_inverse_exercise (x y : ℝ) (h₁ : y = x + 1) (h₂ : x*y = 1) : x*x = -x + 1 := by
-#  rw [h₁] at h₂;
+chat = [
+  {"role": "user", "content": prompt.format(formal_statement)},
+]
+
+inputs = tokenizer.apply_chat_template(chat, tokenize=True, add_generation_prompt=True, return_tensors="pt").to(model.device)
+
+import time
+start = time.time()
+outputs = model.generate(inputs, max_new_tokens=4096)
+print(tokenizer.batch_decode(outputs))
+print(time.time() - start)
 ```
 
-## 7. Batch Inference
+## 7. Batch Inference and Multi-Agent Search
 
-For running inference on a benchmark like MiniF2F, please use our provided scripts.
+Our system's full power is realized through its planner-enhanced multi-agent search architecture. At inference time, a high-level planner decomposes a complex theorem into simpler subgoals, which are then distributed to multiple parallel prover agents. These agents work collaboratively, sharing results through a common proof cache to solve the theorem efficiently.
 
-```bash
-bash scripts/run_benchmark.sh --model_path ByteDance/BFS-Prover-V2-32B --benchmark minif2f_test
+To run batch inference using this architecture, use the following script:
+```sh
+bash scripts/multi_agent_search.sh
 ```
 
-## 8. Citation
 
-If you find our work useful, please consider citing our paper.
-
+### 8. Citation
 ```bibtex
 @article{xin2025bfsproverv2,
-  title={{BFS-Prover-V2}: Scaling Automated Theorem Proving with Dual Training and Inference Innovations},
-  author={Xin, Ran and Shen, Kai and and others},
-  journal={arXiv preprint},
+  title={Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers},
+  author={Xin, Ran and Zheng, Zeyu and Nie, Yanchen and Xiao, Xia and Yuan, Kun and Shen, Kai},
+  journal={arXiv preprint arXiv:2508.03614},
   year={2025}
 }
 ```

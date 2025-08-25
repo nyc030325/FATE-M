@@ -1,5 +1,3 @@
-Here is the modified README file, updated with the content from the provided paper while preserving the original format.
-
 ***
 
 <div align="center">
@@ -13,13 +11,14 @@ Here is the modified README file, updated with the content from the provided pap
 [![arXiv](https://img.shields.io/badge/arXiv-2508.03614-b31b1b.svg?style=flat)](#)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
+
  </div>
 
 ## 1. Introduction
 
 We introduce BFS-Prover-V2, a system designed to address the dual scaling challenges in automated theorem proving: scaling up reinforcement learning (RL) at training time and scaling up computational search at inference time. Our approach incorporates two primary innovations: (1) **A multi-turn off-policy RL framework**: Inspired by AlphaZero, we use an expert iteration pipeline that features adaptive tactic-level data filtering and periodic retraining. This overcomes the performance plateaus that typically limit long-term learning in LLM agents, enabling continuous improvement. (2) **A planner-enhanced multi-agent search architecture**: At inference time, a high-level planner model decomposes complex theorems into simpler subgoals. This hierarchical approach dramatically reduces the search space, allowing a team of parallel prover agents to collaborate efficiently by leveraging a shared proof cache.
 
-Our flagship model, BFS-Prover-V2, achieves state-of-the-art results on established formal mathematics benchmarks, reaching **95.1%** on the MiniF2F test set and **41.4%** on the challenging ProofNet benchmark. This performance significantly surpasses prior state-of-the-art models, including whole-proof generation models like DeepSeek-Prover-V2 and Goedel-Prover-V2. While demonstrated in formal mathematics, our RL and inference techniques are broadly applicable to other domains requiring long-horizon reasoning and complex search.
+Our model, BFS-Prover-V2, achieves state-of-the-art results on established formal mathematics benchmarks, reaching 95.08 and 41.4 on the MiniF2F and ProofNet test sets respectively. This performance significantly surpasses prior state-of-the-art models, including whole-proof generation models like DeepSeek-Prover-V2 and Goedel-Prover-V2. While demonstrated in formal mathematics, our RL and inference techniques are broadly applicable to other domains requiring long-horizon reasoning and complex search.
 
 ## 2. Benchmark Performance
 

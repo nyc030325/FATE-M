@@ -1,7 +1,3 @@
-好的，没问题。这是根据您提供的论文内容和参考样式，生成的精美 Markdown 格式的 README 文件。
-
----
-
 # BFS-Prover-V2: Scaling Automated Theorem Proving with Dual Training and Inference Innovations
 
 **[Website]** **[Hugging Face]** **[arXiv]** **[License]**

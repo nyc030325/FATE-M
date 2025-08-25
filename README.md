@@ -74,7 +74,7 @@ We release our BFS-Prover-V2 models to foster future research in automated reaso
 </div>
 
 ## 5. Environment Setup
-
+<!-- 
 Our system uses Lean 4 and the `Leandojo` library for programmatic interaction with the Lean compiler. Please refer to the following instructions to set up the environment.
 
 ### Requirements
@@ -111,16 +111,16 @@ cd mathlib4
 lake build
 ```
 
-5. **Test Lean 4 and Leandojo installation**
+5. **Test Lean 4 and Leandojo installation** -->
 
-```sh
+<!-- ```sh
 cd ..
 python lean_compiler/test_connection.py 
 ```
-If you encounter any errors, please ensure Lean 4 is correctly installed and `mathlib4` is built successfully.
+If you encounter any errors, please ensure Lean 4 is correctly installed and `mathlib4` is built successfully. -->
 
 ## 6. Quick Start
-You can directly use [Huggingface's Transformers](https://github.com/huggingface/transformers) for model inference.
+<!-- You can directly use [Huggingface's Transformers](https://github.com/huggingface/transformers) for model inference.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -164,7 +164,7 @@ start = time.time()
 outputs = model.generate(inputs, max_new_tokens=4096)
 print(tokenizer.batch_decode(outputs))
 print(time.time() - start)
-```
+``` -->
 
 ## 7. Batch Inference and Multi-Agent Search
 

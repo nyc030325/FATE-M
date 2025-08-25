@@ -1,5 +1,4 @@
 import Mathlib
-import Aesop
 
 open BigOperators Real Nat Topology Int
 

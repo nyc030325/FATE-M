@@ -6,7 +6,6 @@
 
 <div align="center">
   
-[![Website](https://img.shields.io/badge/%F0%9F%A4%96%20Homepage-BFS_Prover-536af5?color=536af5&logoColor=white)](http://blog.bytedance-seed.com)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20face-BFS_Prover-ffc107?color=ffc107&logoColor=white)](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B)
 [![arXiv](https://img.shields.io/badge/arXiv-2508.03614-b31b1b.svg?style=flat)](#)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
@@ -42,17 +41,7 @@ The charts and table below demonstrate the state-of-the-art performance of BFS-P
   </table>
     <caption align="bottom"><strong>Table 1</strong>: <em>Performance comparison on the MiniF2F and ProofNet test sets. BFS-Prover-V2 significantly outperforms previous state-of-the-art models.</em>
 </div>
-<br>
-<figure>
-  <div class="fig-row">
-    <div class="panel panel-1" style="width:100%;">
-      <img src="https://github.com/ByteDance-Seed/BFS-Prover-V2/blob/main/assets/tactic_ppl.png?raw=true" alt="…">
-    </div>
-  </div>
-  <figcaption>
-  <strong>Figure 1</strong>: <em>Adaptive tactic-level data filtering. We filter out low-perplexity (too easy) and high-perplexity (too noisy) tactics, training only on the central "goldilocks" zone. This creates an automated curriculum, ensuring the model continuously learns at the edge of its capabilities.</em>
-  </figcaption>
-</figure>
+
 
 ## 3. Compelling Scaling Performance
 

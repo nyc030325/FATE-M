@@ -28,15 +28,15 @@ The charts and table below demonstrate the state-of-the-art performance of BFS-P
     <thead>
       <tr>
         <th>Model</th>
-        <th>MiniF2F-test Pass Rate</th>
-        <th>ProofNet-test Pass Rate</th>
+        <th>MiniF2F-test</th>
+        <th>ProofNet-test</th>
       </tr>
     </thead>
     <tbody>
       <tr><td><strong>BFS-Prover-V2 (Ours)</strong></td><td><strong>95.1%</strong></td><td><strong>41.4%</strong></td></tr>
-      <tr><td>Goedel-Prover-V2-32B</td><td>90.4%</td><td>N/A</td></tr>
-      <tr><td>Kimina-Prover-72B</td><td>84.8%</td><td>38.3%</td></tr>
-      <tr><td>DeepSeek-Prover-V2-671B</td><td>83.2%</td><td>35.5%</td></tr>
+      <tr><td>Goedel-Prover-V2-32B</td><td>92.6%</td><td>N/A</td></tr>
+      <tr><td>DeepSeek-Prover-V2-671B</td><td>88.9%</td><td>37.1%</td></tr>
+      <tr><td>Kimina-Prover-72B</td><td>80.7%</td><td>N/A</td></tr>
     </tbody>
   </table>
     <caption align="bottom"><strong>Table 1</strong>: <em>Performance comparison on the MiniF2F and ProofNet test sets. BFS-Prover-V2 significantly outperforms previous state-of-the-art models.</em>
@@ -48,13 +48,13 @@ The charts and table below demonstrate the state-of-the-art performance of BFS-P
 <figure>
   <div align="center">
     <img
-      src="https://github.com/ByteDance-Seed/BFS-Prover-V2/blob/main/assets/exit_progress.png?raw=true"
+      src="https://code.byted.org/nieyanchen/BFS-Prover-V2/figures/exit_progress.png?raw=true"
       alt="Sustained Performance Improvement through Expert Iteration"
       width="80%"
     />
   </div>
   <figcaption>
-    <strong>Figure 2</strong>: <em>Sustained performance improvement on MiniF2F through our expert iteration pipeline. Performance steadily increases but can plateau. Periodic retraining (red squares) acts as a "soft reset," allowing the model to escape local optima and achieve a new, higher performance ceiling.</em>
+    <strong>Figure 1</strong>: <em>Sustained performance improvement on MiniF2F through our expert iteration pipeline. Performance steadily increases but can plateau. Periodic retraining (red squares) acts as a "soft reset," allowing the model to escape local optima and achieve a new, higher performance ceiling.</em>
   </figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ We release our BFS-Prover-V2 models to foster future research in automated reaso
 | Model | Download |
 | -------- | -------- |
 |    BFS-Prover-V2-32B    |   [🤗Download](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B)    |
-|    BFS-Prover-V2-8B    |   [🤗Download](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-8B)    |
+|    BFS-Prover-V2-7B    |   [🤗Download](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B)    |
 
 </div>
 
@@ -168,12 +168,12 @@ print(time.time() - start)
 
 ## 7. Batch Inference and Multi-Agent Search
 
-Our system's full power is realized through its planner-enhanced multi-agent search architecture. At inference time, a high-level planner decomposes a complex theorem into simpler subgoals, which are then distributed to multiple parallel prover agents. These agents work collaboratively, sharing results through a common proof cache to solve the theorem efficiently.
+<!-- Our system's full power is realized through its planner-enhanced multi-agent search architecture. At inference time, a high-level planner decomposes a complex theorem into simpler subgoals, which are then distributed to multiple parallel prover agents. These agents work collaboratively, sharing results through a common proof cache to solve the theorem efficiently.
 
 To run batch inference using this architecture, use the following script:
 ```sh
 bash scripts/multi_agent_search.sh
-```
+``` -->
 
 
 ### 8. Citation

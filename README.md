@@ -48,7 +48,7 @@ The charts and table below demonstrate the state-of-the-art performance of BFS-P
 <figure>
   <div align="center">
     <img
-      src="https://code.byted.org/nieyanchen/BFS-Prover-V2/figures/exit_progress.png?raw=true"
+      src="https://code.byted.org/nieyanchen/BFS-Prover-V2/blob/main/figures/exit_progress.png?raw=true"
       alt="Sustained Performance Improvement through Expert Iteration"
       width="80%"
     />

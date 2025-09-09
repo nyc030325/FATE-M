@@ -8,23 +8,21 @@ open BigOperators Real Nat Topology Rat
 theorem amc12a_2008_p15 (k : ℕ) (h₀ : k = 2008 ^ 2 + 2 ^ 2008) : (k ^ 2 + 2 ^ k) % 10 = 6 := by
 
   have h_goal_mod_distrib : (k ^ 2 + 2 ^ k) % 10 = (k ^ 2 % 10 + 2 ^ k % 10) % 10
-  rw[Nat.add_mod]
+  simp[add_comm]
 
   have h_k_def_mod_10 : k % 10 = (2008 ^ 2 + 2 ^ 2008) % 10
-  simp [h₀, pow_add, pow_mul , Nat.add_mod, Nat.mul_mod, Nat.pow_mod ]
+  rw [h₀]
 
   have h_k_mod_10_distrib : (2008 ^ 2 + 2 ^ 2008) % 10 = (2008 ^ 2 % 10 + 2 ^ 2008 % 10) % 10
-  simp [Nat.pow_mod, Nat.add_mod] <;>
-  omega
+  exact rfl<;> ring
 
   have h_2008_mod_10 : 2008 % 10 = 8
-  norm_num
-  <;>
-  rw [pow_succ]
-  <;> norm_num
+  norm_num              <;> norm_cast
 
   have h_2008_sq_mod_10 : 2008 ^ 2 % 10 = 4
-  rw [Nat.pow_mod, h_2008_mod_10]
+  simp [pow_two,
+  Nat.mul_mod,
+  h_2008_mod_10]
 
   have h_2008_mod_4 : 2008 % 4 = 0
   norm_num
@@ -33,69 +31,65 @@ theorem amc12a_2008_p15 (k : ℕ) (h₀ : k = 2008 ^ 2 + 2 ^ 2008) : (k ^ 2 + 2 
   omega
 
   have h_pow_2_cycle : ∀ n : ℕ, 0 < n → n % 4 = 0 → 2 ^ n % 10 = 6
-  intro n npos nzero_mod_four
-  obtain ⟨m, (rfl : n = 4 * m)⟩ := Nat.dvd_of_mod_eq_zero nzero_mod_four
-  nth_rewrite 1 [Nat.pow_mul]
-  have hn_mod_10 : (2 ^ 4) ^ m % 10 = 6
-  simp [Nat.pow_mod, Nat.mul_mod, Nat.pow_mod]
-  norm_num  at *
-  induction npos <;> simp [*, Nat.pow_add, Nat.pow_one]
-  simp [Nat.pow_add, Nat.pow_mul, Nat.mul_mod, *] at *
-  apply hn_mod_10
+  intro n n_pos n_mod_4
+  have  : 4 ∣ n
+  exact Nat.dvd_of_mod_eq_zero n_mod_4
+  obtain ⟨j, rfl⟩ := this
+  simp [pow_mul, Nat.pow_mod, Nat.mul_mod, Nat.pow_mod, Nat.mod_mod]
+  induction' j with i ih <;> simp [pow_succ, Nat.mul_mod]
+  simp at n_pos
+  cases' i with i_val
+  simp at *
+  norm_num at * <;> ring_nf <;> cases i_val <;> simp_all [pow_succ] <;> omega
 
   have h_2_pow_2008_mod_10 : 2 ^ 2008 % 10 = 6
-  rw [h_pow_2_cycle 2008 ] <;> omega
+  exact h_pow_2_cycle 2008 h_2008_pos h_2008_mod_4
 
   have h_k_mod_10_val : k % 10 = (4 + 6) % 10
-  simp [h_k_def_mod_10, h_2_pow_2008_mod_10, h_2008_sq_mod_10, h_k_mod_10_distrib]
+  simpa  [h_2_pow_2008_mod_10, h_2008_sq_mod_10] using  h_k_def_mod_10
 
   have h_k_mod_10_is_0 : k % 10 = 0
-  simp [h_k_mod_10_val] <;>try linarith
+  simp [Nat.add_mod, h_k_mod_10_val]
 
   have h_k_sq_mod_10 : k ^ 2 % 10 = 0
-  rw [Nat.pow_mod] <;> (try simp [pow_two, h_k_mod_10_is_0])
+  rw [Nat.pow_mod, h_k_mod_10_is_0]
 
   have h_k_def_mod_4 : k % 4 = (2008 ^ 2 + 2 ^ 2008) % 4
   rw [h₀]
 
   have h_k_mod_4_distrib : (2008 ^ 2 + 2 ^ 2008) % 4 = (2008 ^ 2 % 4 + 2 ^ 2008 % 4) % 4
-  apply Nat.add_mod
+  exact Nat.add_mod ..
 
   have h_2008_sq_mod_4 : 2008 ^ 2 % 4 = 0
-  all_goals
-    try           norm_num
-    (repeat    ring_nf)
+  apply Nat.pow_mod
 
   have h_2008_ge_2 : 2 ≤ 2008
-  norm_num
+  norm_cast
 
   have h_2_pow_ge_2_mod_4_is_0 : ∀ n : ℕ, 2 ≤ n → 2 ^ n % 4 = 0
-  intro n h
-    <;> induction h <;> simp [*, pow_succ, Nat.mul_mod]
+  intro n h_n_ge_2
+  induction h_n_ge_2
+  <;> simp [*, pow_succ, Nat.mul_mod]
 
   have h_2_pow_2008_mod_4 : 2 ^ 2008 % 4 = 0
-  exact h_2_pow_ge_2_mod_4_is_0 2008 h_2008_ge_2
+  exact h_2_pow_ge_2_mod_4_is_0 2008 (by linarith)
 
   have h_k_mod_4_val : k % 4 = (0 + 0) % 4
-  rw [h_k_def_mod_4,
-      h_k_mod_4_distrib,
-      h_2008_sq_mod_4,
-      h_2_pow_2008_mod_4]
+  rw [h_k_def_mod_4,h_k_mod_4_distrib,h_2008_sq_mod_4,h_2_pow_2008_mod_4]
 
   have h_k_mod_4_is_0 : k % 4 = 0
-  simp at h_k_mod_4_val <;> tauto
+  simp [h_k_mod_4_val]
 
   have h_k_pos : 0 < k
-  omega
+  linarith
 
   have h_2_pow_k_mod_10 : 2 ^ k % 10 = 6
-  apply h_pow_2_cycle k (by linarith) h_k_mod_4_is_0
+  exact h_pow_2_cycle k  h_k_pos  h_k_mod_4_is_0
 
   have h_final_sum : (k ^ 2 % 10 + 2 ^ k % 10) % 10 = (0 + 6) % 10
-  rw [h_k_sq_mod_10,h_2_pow_k_mod_10]
+  rw [h_k_sq_mod_10, h_2_pow_k_mod_10]
 
   have h_final_val : (0 + 6) % 10 = 6
-  norm_num at * <;>
-  omega
+  norm_num
 
-  rw [h_goal_mod_distrib, h_final_sum, h_final_val]
+  exact Eq.trans  h_goal_mod_distrib  (Eq.trans h_final_sum  h_final_val )

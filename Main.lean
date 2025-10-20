@@ -5,3 +5,7 @@ import BFSProverV2.test_problem.problem4_1
 import BFSProverV2.test_problem.problem4
 import BFSProverV2.test_problem.problem5
 import BFSProverV2.test_problem.problem6
+import BFSProverV2.test_problem.problem7
+import BFSProverV2.test_problem.problem8
+import BFSProverV2.test_problem.problem9
+import BFSProverV2.test_problem.problem10

@@ -2,10 +2,10 @@ import Mathlib
 
 /- 4_1: easy (prelemma given) -/
 @[simp]
-noncomputable instance real_smul_ereal_1 : SMul ℝ EReal := ⟨fun a x => a * x⟩
+noncomputable instance real_smul_ereal1 : SMul ℝ EReal := ⟨fun a x => a * x⟩
 
 @[mk_iff]
-class ProperFunction_1 {α : Type*} (s : Set α) (f : α → EReal) : Prop where
+class ProperFunction1 {α : Type*} (s : Set α) (f : α → EReal) : Prop where
   -- f(x) > -∞
   uninfinity: (∀ x ∈ s, f x > ⊥)
   -- exist a x such that f(x) < +∞
@@ -61,9 +61,9 @@ lemma EReal.smul_add (a : ℝ) {x y : EReal} (hx : x > ⊥) (hy : y > ⊥) :
   · rw [ha]; simp
   rw [EReal.coe_mul_top_of_neg ha]; rfl
 
-lemma ProperFunction_1ConvexOn.add {E : Type*} [AddCommMonoid E] [SMul ℝ E]
+lemma ProperFunction1ConvexOn.add {E : Type*} [AddCommMonoid E] [SMul ℝ E]
     {s : Set E} {f g : E → EReal}
-    [hsf : ProperFunction_1 s f] [hsg : ProperFunction_1 s g]
+    [hsf : ProperFunction1 s f] [hsg : ProperFunction1 s g]
     (hf : ConvexOn ℝ s f) (hg : ConvexOn ℝ s g) :
     ConvexOn ℝ s (f + g) := by
   sorry

@@ -1,30 +1,19 @@
-import shutil
-import re
+import os
 
-file_path = "/Users/bytedance/BFS-Prover-V2/Main.lean"
+# 配置路径
+lean_dir = "/opt/tiger/swalm_agent/FATE-M/FATEM"
+output_imports_file = "/opt/tiger/swalm_agent/FATE-M/Main.lean"
 
-# 创建备份
-backup_path = file_path + ".bak"
-shutil.copy2(file_path, backup_path)
+# 收集所有 .lean 文件名（不含扩展名）
+imports = []
+for filename in sorted(os.listdir(lean_dir)):
+    if filename.endswith(".lean"):
+        module_name = filename[:-5]  # 移除 .lean
+        # 可选：跳过非标识符名称（如纯数字），但根据你的需求保留
+        imports.append(f"import FATEM.{module_name}")
 
-# 读取文件
-with open(file_path, 'r', encoding='utf-8') as f:
-    lines = f.readlines()
+# 写入到输出文件
+with open(output_imports_file, "w", encoding="utf-8") as f:
+    f.write("\n".join(imports))
 
-# 修改每一行
-new_lines = []
-for line in lines:
-    # 匹配：行首（可含空格）+ "import Valid." + 非空白字符
-    if re.match(r'^\s*import\s+Valid\.', line):
-        # 替换第一个 "Valid." 为 "BFSProverV2.Valid."
-        new_line = re.sub(r'import\s+Valid\.', 'import BFSProverV2.Valid.', line, count=1)
-        new_lines.append(new_line)
-    else:
-        new_lines.append(line)
-
-# 写回文件
-with open(file_path, 'w', encoding='utf-8') as f:
-    f.writelines(new_lines)
-
-print(f"✅ 成功更新 Lean 文件: {file_path}")
-print(f"💾 原文件已备份为: {backup_path}")
+print(f"✅ 已生成 {len(imports)} 条 import 语句，保存至: {output_imports_file}")
